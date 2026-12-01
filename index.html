@@ -3,7 +3,7 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
 <title>CAF Site Data Extractor</title>
 <script>try{document.documentElement.setAttribute("data-theme", localStorage.getItem("caf_theme")||"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}</script>
-<link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
@@ -14,10 +14,10 @@
   --text:#0F172A; 
   --text-dim:#64748B; 
   --text-muted:#94A3B8;
-  --accent:#4F46E5; 
-  --accent-hover:#4338CA;
-  --accent-dim:#EEF2FF; 
-  --accent-text:#4338CA;
+  --accent:#1F4E79; 
+  --accent-hover:#173D5F;
+  --accent-dim:#EAF2FA; 
+  --accent-text:#173D5F;
   --teal:#10B981; 
   --teal-bg:#ECFDF5;
   --teal-border:#A7F3D0;
@@ -25,7 +25,7 @@
   --red-bg:#FEF2F2;
   --red-border:#FECACA;
   --on-accent:#FFFFFF; 
-  --hover:rgba(79, 70, 229, 0.04); 
+  --hover:rgba(31,78,121, 0.04); 
   --paste-bg:#F8FAFC;
   --th-bg:#F8FAFC; 
   --th-fg:#475569; 
@@ -40,7 +40,7 @@
   --gf-bg:#FAF5FF; --gf-fg:#6B21A8;
   
   --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-  --sans:"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sans:"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -49,10 +49,10 @@
   color-scheme:dark;
   --bg:#0B0F19; --panel:#111827; --line:#1F2937; --line-soft:#1E293B;
   --text:#F1F5F9; --text-dim:#94A3B8; --text-muted:#64748B;
-  --accent:#6366F1; --accent-hover:#4F46E5; --accent-dim:#1E1B4B; --accent-text:#A5B4FC;
+  --accent:#2B6CA3; --accent-hover:#1F4E79; --accent-dim:#12273D; --accent-text:#9CC4E4;
   --teal:#34D399; --teal-bg:rgba(16,185,129,0.12); --teal-border:rgba(16,185,129,0.25);
   --red:#F87171; --red-bg:rgba(239,68,68,0.12); --red-border:rgba(239,68,68,0.25);
-  --on-accent:#FFFFFF; --hover:rgba(99,102,241,0.08); --paste-bg:#0F172A;
+  --on-accent:#FFFFFF; --hover:rgba(43,108,163,0.08); --paste-bg:#0F172A;
   --th-bg:#1E293B; --th-fg:#94A3B8; --zebra:#0F172A;
   --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
   --elevated-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
@@ -77,7 +77,7 @@ header{
 .brand-icon{
   width:40px; height:40px; border-radius:10px; background:var(--accent-dim);
   color:var(--accent); display:flex; align-items:center; justify-content:center;
-  border:1px solid rgba(79, 70, 229, 0.15); flex-shrink:0; margin-top:2px;
+  border:1px solid rgba(31,78,121, 0.15); flex-shrink:0; margin-top:2px;
 }
 .brand-text h1{
   font-size:20px; font-weight:700; margin:0 0 4px; letter-spacing:-0.02em; color:var(--text);
@@ -86,7 +86,7 @@ header{
 .badge-version{
   font-size:11px; font-weight:600; padding:2.5px 8px; border-radius:100px;
   background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0;
-  letter-spacing:0.02em; text-transform:uppercase; font-family:var(--mono);
+  letter-spacing:0.02em; text-transform:uppercase; font-family:var(--sans);
 }
 header p{margin:0; color:var(--text-dim); font-size:13px; font-weight:400;}
 
@@ -108,13 +108,13 @@ header p{margin:0; color:var(--text-dim); font-size:13px; font-weight:400;}
 }
 .num{
   width:24px; height:24px; border-radius:50%; background:var(--accent-dim);
-  color:var(--accent); border:1px solid rgba(79,70,229,0.2);
+  color:var(--accent); border:1px solid rgba(31,78,121,0.2);
   font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center;
 }
 .step-tag{
-  font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em;
+  font-size:11px; font-weight:600; text-transform:none; letter-spacing:0.01em;
   color:var(--text-dim); background:var(--bg); border:1px solid var(--line);
-  padding:3px 8px; border-radius:6px; font-family:var(--mono);
+  padding:3px 8px; border-radius:6px; font-family:var(--sans);
 }
 
 .row{display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end;}
@@ -131,7 +131,7 @@ select, input[type=file]{
 }
 select:focus, input:focus, textarea:focus{
   border-color:var(--accent);
-  box-shadow:0 0 0 3px rgba(79,70,229,0.12);
+  box-shadow:0 0 0 3px rgba(31,78,121,0.12);
 }
 select{
   cursor:pointer;
@@ -174,7 +174,7 @@ button.danger:hover:not(:disabled){
 }
 
 .schema-badge{
-  font-size:12px; font-weight:600; color:var(--teal); font-family:var(--mono);
+  font-size:12px; font-weight:600; color:var(--teal); font-family:var(--sans);
   display:inline-flex; align-items:center; gap:5px; background:var(--teal-bg);
   border:1px solid var(--teal-border); padding:7px 12px; border-radius:8px; height:40px;
 }
@@ -187,13 +187,13 @@ button.danger:hover:not(:disabled){
 }
 .paste-zone:hover, .paste-zone:focus{
   border-color:var(--accent); background:var(--accent-dim); color:var(--text);
-  box-shadow:0 0 0 3px rgba(79,70,229,0.06);
+  box-shadow:0 0 0 3px rgba(31,78,121,0.06);
 }
 .paste-zone.has-image{ border-style:solid; border-color:var(--teal); background:var(--teal-bg); color:var(--text); }
 .paste-zone img{max-height:100px; display:block; margin:0 auto 8px; border-radius:6px; box-shadow:var(--card-shadow);}
 .paste-zone .paste-icon{font-size:28px; color:var(--accent); margin-bottom:2px;}
 .paste-zone kbd, .edit-hint kbd{
-  font-family:var(--mono); font-size:11px; font-weight:600;
+  font-family:var(--sans); font-size:11px; font-weight:600;
   background:var(--panel); border:1px solid #CBD5E1; border-radius:5px;
   padding:2px 6px; color:var(--text); box-shadow:0 1px 1px rgba(15,23,42,0.06);
 }
@@ -208,7 +208,7 @@ details.log summary{
   color:var(--text-dim); user-select:none; display:flex; align-items:center; gap:6px;
 }
 details.log pre{
-  margin:0; padding:12px; border-top:1px solid var(--line); font-family:var(--mono);
+  margin:0; padding:12px; border-top:1px solid var(--line); font-family:var(--sans);
   font-size:11.5px; color:var(--text); background:var(--panel); white-space:pre-wrap;
   max-height:220px; overflow:auto;
 }
@@ -222,7 +222,7 @@ details.log pre{
 .table-scroll{
   overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--panel);
 }
-table{border-collapse:separate; border-spacing:0; width:max-content; min-width:100%; font-family:var(--mono); font-size:12px;}
+table{border-collapse:separate; border-spacing:0; width:max-content; min-width:100%; font-family:var(--sans); font-size:12px;}
 th,td{
   padding:8px 12px; border-bottom:1px solid var(--line); border-right:1px solid var(--line);
   white-space:nowrap; text-align:left;
@@ -250,12 +250,12 @@ td.del:hover{color:var(--red); background:var(--red-bg);}
 td.rn{color:var(--text-muted); text-align:right; font-weight:500;}
 
 td.cell{cursor:cell; transition:background-color .1s;}
-td.cell:hover{outline:1px dashed var(--accent); outline-offset:-2px; background:rgba(79,70,229,0.03);}
-td.chg{box-shadow:inset 3px 0 0 var(--accent); background:rgba(79,70,229,0.03);}
+td.cell:hover{outline:1px dashed var(--accent); outline-offset:-2px; background:rgba(31,78,121,0.03);}
+td.chg{box-shadow:inset 3px 0 0 var(--accent); background:rgba(31,78,121,0.03);}
 td.editing{padding:3px 6px; outline:none;}
 input.cell-edit{
   background:var(--panel); color:var(--text); font:inherit; border:2px solid var(--accent);
-  border-radius:4px; padding:4px 8px; box-shadow:0 0 0 3px rgba(79,70,229,.18);
+  border-radius:4px; padding:4px 8px; box-shadow:0 0 0 3px rgba(31,78,121,.18);
   outline:none; min-width:90px; box-sizing:border-box;
 }
 
@@ -273,7 +273,7 @@ input.cell-edit{
 .count{
   font-size:12px; font-weight:600; color:var(--text-dim); margin-left:auto;
   background:var(--bg); border:1px solid var(--line); padding:4px 10px; border-radius:100px;
-  font-family:var(--mono);
+  font-family:var(--sans);
 }
 
 .ai-box{
@@ -288,7 +288,7 @@ input.cell-edit{
 }
 .ai-tag{
   font-size:11px; font-weight:600; color:var(--accent); background:var(--accent-dim);
-  border:1px solid rgba(79,70,229,0.18); border-radius:6px; padding:2px 8px; font-family:var(--mono);
+  border:1px solid rgba(31,78,121,0.18); border-radius:6px; padding:2px 8px; font-family:var(--sans);
 }
 .ai-box textarea{
   width:100%; box-sizing:border-box; background:var(--panel); color:var(--text);
@@ -301,18 +301,18 @@ input.cell-edit{
   display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;
 }
 .ai-chip{
-  font-size:11.5px; font-family:var(--mono); background:var(--bg); color:var(--text-dim);
+  font-size:11.5px; font-family:var(--sans); background:var(--bg); color:var(--text-dim);
   border:1px solid var(--line); border-radius:6px; padding:4px 9px; cursor:pointer;
   transition:all .15s ease;
 }
 .ai-chip:hover{
-  background:var(--accent-dim); color:var(--accent); border-color:rgba(79,70,229,0.25);
+  background:var(--accent-dim); color:var(--accent); border-color:rgba(31,78,121,0.25);
 }
 .ai-prev{
   margin-top:12px; border:1px solid var(--line); border-radius:8px; padding:12px;
   font-size:12.5px; background:var(--bg);
 }
-.ai-prev ul{margin:8px 0; padding-left:18px; max-height:240px; overflow:auto; font-family:var(--mono); font-size:11.5px;}
+.ai-prev ul{margin:8px 0; padding-left:18px; max-height:240px; overflow:auto; font-family:var(--sans); font-size:11.5px;}
 .ai-prev .old{color:var(--text-muted); text-decoration:line-through;}
 .ai-prev .new{color:var(--teal); font-weight:600;}
 
@@ -332,10 +332,10 @@ footer{
   --g-fill:rgba(255,255,255,.34); --g-fill-2:rgba(255,255,255,.52); --g-fill-3:rgba(255,255,255,.74);
   --g-edge:rgba(255,255,255,.72); --g-line:rgba(15,23,42,.07);
   --g-hi:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35);
-  --g-shadow:0 26px 60px -14px rgba(67,56,202,.24), 0 6px 18px rgba(15,23,42,.06);
+  --g-shadow:0 26px 60px -14px rgba(24,62,98,.24), 0 6px 18px rgba(15,23,42,.06);
   --g-blur:blur(34px) saturate(185%);
-  --g-top:rgba(255,255,255,.32); --spot:rgba(255,255,255,.60); --cglow:rgba(99,102,241,.16);
-  --grad:linear-gradient(135deg,#4F46E5 0%,#6366F1 55%,#7C3AED 100%);
+  --g-top:rgba(255,255,255,.32); --spot:rgba(255,255,255,.60); --cglow:rgba(43,108,163,.16);
+  --grad:linear-gradient(135deg,#1F4E79 0%,#2B6CA3 55%,#3A8DC4 100%);
   --th-glass:rgba(246,248,255,.88); --text-dim:#51607A; --line:rgba(15,23,42,.10);
 }
 :root[data-theme="dark"]{
@@ -343,25 +343,25 @@ footer{
   --g-edge:rgba(255,255,255,.16); --g-line:rgba(255,255,255,.08);
   --g-hi:inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(255,255,255,.04);
   --g-shadow:0 30px 70px -16px rgba(0,0,0,.65);
-  --g-top:rgba(255,255,255,.07); --spot:rgba(129,140,248,.26); --cglow:rgba(129,140,248,.20);
+  --g-top:rgba(255,255,255,.07); --spot:rgba(90,160,215,.26); --cglow:rgba(90,160,215,.20);
   --th-glass:rgba(16,22,40,.92); --text-dim:#A3B1C6; --line:rgba(255,255,255,.10);
 }
 body{
   background-color:#E8EEFC; background-attachment:fixed;
   background-image:
-    radial-gradient(46rem 30rem at 12% 6%, rgba(99,102,241,.46), transparent 62%),
-    radial-gradient(40rem 28rem at 90% 10%, rgba(139,92,246,.32), transparent 62%),
+    radial-gradient(46rem 30rem at 12% 6%, rgba(43,108,163,.46), transparent 62%),
+    radial-gradient(40rem 28rem at 90% 10%, rgba(58,141,196,.32), transparent 62%),
     radial-gradient(44rem 30rem at 80% 94%, rgba(56,189,248,.28), transparent 62%),
-    radial-gradient(38rem 26rem at 4% 90%, rgba(79,70,229,.28), transparent 62%),
+    radial-gradient(38rem 26rem at 4% 90%, rgba(31,78,121,.28), transparent 62%),
     linear-gradient(180deg,#F2F5FF,#E3E9FB);
 }
 :root[data-theme="dark"] body{
   background-color:#070A14;
   background-image:
-    radial-gradient(46rem 30rem at 12% 6%, rgba(99,102,241,.34), transparent 62%),
-    radial-gradient(40rem 28rem at 90% 10%, rgba(139,92,246,.22), transparent 62%),
+    radial-gradient(46rem 30rem at 12% 6%, rgba(43,108,163,.34), transparent 62%),
+    radial-gradient(40rem 28rem at 90% 10%, rgba(58,141,196,.22), transparent 62%),
     radial-gradient(44rem 30rem at 80% 94%, rgba(56,189,248,.14), transparent 62%),
-    radial-gradient(38rem 26rem at 4% 90%, rgba(79,70,229,.26), transparent 62%),
+    radial-gradient(38rem 26rem at 4% 90%, rgba(31,78,121,.26), transparent 62%),
     linear-gradient(180deg,#080B17,#060813);
 }
 .wrap{position:relative; z-index:1;}
@@ -384,7 +384,7 @@ body.has-pointer::after{opacity:1;}
 header{padding:16px 22px; margin-bottom:22px; border-radius:26px;}
 .panel:hover,header:hover{
   border-color:rgba(255,255,255,.95);
-  box-shadow:0 34px 76px -14px rgba(67,56,202,.30), 0 8px 22px rgba(15,23,42,.07), var(--g-hi);
+  box-shadow:0 34px 76px -14px rgba(24,62,98,.30), 0 8px 22px rgba(15,23,42,.07), var(--g-hi);
 }
 :root[data-theme="dark"] .panel:hover,:root[data-theme="dark"] header:hover{border-color:rgba(255,255,255,.28);}
 /* spotlight that follows the mouse inside each card */
@@ -396,10 +396,10 @@ header{padding:16px 22px; margin-bottom:22px; border-radius:26px;}
 .panel>*,header>*{position:relative; z-index:1;}
 
 .brand-text h1{
-  background-image:linear-gradient(100deg,var(--text) 35%,#6366F1 100%);
+  background-image:linear-gradient(100deg,var(--text) 35%,#2B6CA3 100%);
   -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
 }
-.num{background:var(--grad); color:#fff; border:none; box-shadow:0 6px 16px rgba(79,70,229,.45);}
+.num{background:var(--grad); color:#fff; border:none; box-shadow:0 6px 16px rgba(31,78,121,.45);}
 .step-tag,.count,.schema-badge{border-radius:999px; background:var(--g-fill-3); border:1px solid var(--g-edge); box-shadow:var(--g-hi);}
 .schema-badge{background:var(--teal-bg); border-color:var(--teal-border);}
 
@@ -409,8 +409,8 @@ header{padding:16px 22px; margin-bottom:22px; border-radius:26px;}
 }
 .table-scroll{background:rgba(255,255,255,.55);}
 :root[data-theme="dark"] .table-scroll{background:rgba(255,255,255,.04);}
-.paste-zone{border:1.5px dashed rgba(99,102,241,.50); transition:all .25s ease;}
-.paste-zone:hover,.paste-zone:focus{background:var(--g-fill-3); border-color:#6366F1; box-shadow:0 0 0 5px rgba(99,102,241,.12), 0 14px 34px -10px rgba(79,70,229,.35), var(--g-hi);}
+.paste-zone{border:1.5px dashed rgba(43,108,163,.50); transition:all .25s ease;}
+.paste-zone:hover,.paste-zone:focus{background:var(--g-fill-3); border-color:#2B6CA3; box-shadow:0 0 0 5px rgba(43,108,163,.12), 0 14px 34px -10px rgba(31,78,121,.35), var(--g-hi);}
 .paste-zone.has-image{border-style:solid; border-color:var(--teal); background:var(--teal-bg);}
 details.log pre{background:var(--g-fill-3); border-top:1px solid var(--g-line);}
 
@@ -419,8 +419,8 @@ select,input[type=file],.ai-box textarea{
   background-color:var(--g-fill-3); border:1px solid var(--g-edge); border-radius:14px; box-shadow:var(--g-hi);
   transition:border-color .2s, box-shadow .2s, background-color .2s;
 }
-select:hover,input[type=file]:hover,.ai-box textarea:hover{border-color:rgba(99,102,241,.45);}
-select:focus,input:focus,textarea:focus{border-color:#6366F1; box-shadow:0 0 0 4px rgba(99,102,241,.20);}
+select:hover,input[type=file]:hover,.ai-box textarea:hover{border-color:rgba(43,108,163,.45);}
+select:focus,input:focus,textarea:focus{border-color:#2B6CA3; box-shadow:0 0 0 4px rgba(43,108,163,.20);}
 select option{background:#fff; color:#0F172A;}
 :root[data-theme="dark"] select option{background:#111827; color:#F1F5F9;}
 input[type=file]::file-selector-button{background:var(--g-fill-3); border:1px solid var(--g-edge); border-radius:999px;}
@@ -429,43 +429,43 @@ input[type=file]::file-selector-button{background:var(--g-fill-3); border:1px so
 button{
   position:relative; overflow:hidden; border-radius:999px; padding:0 20px;
   background:var(--grad); color:#fff; border:1px solid rgba(255,255,255,.38);
-  box-shadow:0 12px 26px -8px rgba(79,70,229,.60), inset 0 1px 0 rgba(255,255,255,.48), inset 0 -1px 0 rgba(0,0,0,.08);
+  box-shadow:0 12px 26px -8px rgba(31,78,121,.60), inset 0 1px 0 rgba(255,255,255,.48), inset 0 -1px 0 rgba(0,0,0,.08);
   transition:filter .2s, box-shadow .25s, transform .2s, background .2s;
 }
 button::after{
   content:""; position:absolute; inset:0; pointer-events:none; transform:translateX(-130%); transition:transform .7s ease;
   background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.42) 50%,transparent 70%);
 }
-button:hover:not(:disabled){background:var(--grad); filter:brightness(1.08); box-shadow:0 16px 32px -8px rgba(79,70,229,.70), inset 0 1px 0 rgba(255,255,255,.55);}
+button:hover:not(:disabled){background:var(--grad); filter:brightness(1.08); box-shadow:0 16px 32px -8px rgba(31,78,121,.70), inset 0 1px 0 rgba(255,255,255,.55);}
 button:hover:not(:disabled)::after{transform:translateX(130%);}
 button:active:not(:disabled){transform:scale(.985);}
 button.ghost{background:var(--g-fill-3); color:var(--text); border:1px solid var(--g-edge); box-shadow:var(--g-hi);}
-button.ghost:hover:not(:disabled){background:var(--g-fill-3); filter:none; border-color:rgba(99,102,241,.55); box-shadow:0 10px 24px -10px rgba(79,70,229,.45), var(--g-hi);}
+button.ghost:hover:not(:disabled){background:var(--g-fill-3); filter:none; border-color:rgba(43,108,163,.55); box-shadow:0 10px 24px -10px rgba(31,78,121,.45), var(--g-hi);}
 button.danger{background:var(--g-fill-3); color:var(--red); border:1px solid var(--red-border); box-shadow:var(--g-hi);}
 button.danger:hover:not(:disabled){background:var(--red-bg); filter:none; box-shadow:0 10px 24px -10px rgba(220,38,38,.35), var(--g-hi);}
 button:disabled{background:var(--g-fill); color:var(--text-muted); border:1px solid var(--g-edge); box-shadow:none; filter:none; opacity:.8;}
 button:disabled::after{display:none;}
-#aiApply{background:linear-gradient(135deg,#059669,#10B981); box-shadow:0 12px 26px -8px rgba(16,185,129,.55), inset 0 1px 0 rgba(255,255,255,.4);}
-#aiApply:hover:not(:disabled){background:linear-gradient(135deg,#059669,#10B981);}
+#aiApply{background:var(--grad);}
+#aiApply:hover:not(:disabled){background:var(--grad);}
 
 /* table */
 th{background:var(--th-glass); border-color:var(--g-line);}
 td{border-color:var(--g-line);}
-tbody tr:nth-child(even) td{background:rgba(99,102,241,.045);}
+tbody tr:nth-child(even) td{background:rgba(43,108,163,.045);}
 :root[data-theme="dark"] tbody tr:nth-child(even) td{background:rgba(255,255,255,.025);}
 tbody tr{transition:background-color .15s;}
-tbody tr:hover td{background:rgba(99,102,241,.13);}
+tbody tr:hover td{background:rgba(43,108,163,.13);}
 th.grp.gs{background:rgba(100,116,139,.18);} th.grp.ge{background:rgba(59,130,246,.20);}
 th.grp.gg{background:rgba(16,185,129,.20);} th.grp.gp{background:rgba(249,115,22,.20);} th.grp.gf{background:rgba(168,85,247,.20);}
-td.cell:hover{outline:1px dashed #6366F1; outline-offset:-2px; background:rgba(255,255,255,.55);}
-:root[data-theme="dark"] td.cell:hover{background:rgba(129,140,248,.14);}
-td.chg{box-shadow:inset 3px 0 0 #6366F1; background:rgba(99,102,241,.08);}
-input.cell-edit{background:#fff; color:#0F172A; border:2px solid #6366F1; border-radius:8px; box-shadow:0 0 0 4px rgba(99,102,241,.22);}
+td.cell:hover{outline:1px dashed #2B6CA3; outline-offset:-2px; background:rgba(255,255,255,.55);}
+:root[data-theme="dark"] td.cell:hover{background:rgba(90,160,215,.14);}
+td.chg{box-shadow:inset 3px 0 0 #2B6CA3; background:rgba(43,108,163,.08);}
+input.cell-edit{background:#fff; color:#0F172A; border:2px solid #2B6CA3; border-radius:8px; box-shadow:0 0 0 4px rgba(43,108,163,.22);}
 :root[data-theme="dark"] input.cell-edit{background:#141B30; color:#F1F5F9;}
 .ai-box,footer,.footer-meta{border-color:var(--g-line);}
 .ai-chip{background:var(--g-fill-3); border:1px solid var(--g-edge); border-radius:999px;}
 .table-scroll::-webkit-scrollbar,details.log pre::-webkit-scrollbar{height:10px; width:10px;}
-.table-scroll::-webkit-scrollbar-thumb,details.log pre::-webkit-scrollbar-thumb{background:rgba(99,102,241,.38); border-radius:10px; border:2px solid transparent; background-clip:padding-box;}
+.table-scroll::-webkit-scrollbar-thumb,details.log pre::-webkit-scrollbar-thumb{background:rgba(43,108,163,.38); border-radius:10px; border:2px solid transparent; background-clip:padding-box;}
 .table-scroll::-webkit-scrollbar-track{background:transparent;}
 
 /* fallbacks */
@@ -476,34 +476,34 @@ input.cell-edit{background:#fff; color:#0F172A; border:2px solid #6366F1; border
 
 /* ===== GLASS v2.1 tuning: softer cursor light + clearer light theme ===== */
 :root{
-  --cglow:rgba(99,102,241,.05); --spot:rgba(255,255,255,.14);
+  --cglow:rgba(43,108,163,.05); --spot:rgba(255,255,255,.14);
   --g-fill:rgba(255,255,255,.56); --g-fill-2:rgba(255,255,255,.72); --g-fill-3:rgba(255,255,255,.90);
   --g-edge:rgba(255,255,255,.96); --g-line:rgba(15,23,42,.11); --ctl-edge:rgba(15,23,42,.15);
-  --g-shadow:0 22px 50px -14px rgba(49,46,129,.30), 0 4px 14px rgba(15,23,42,.10);
+  --g-shadow:0 22px 50px -14px rgba(20,50,80,.30), 0 4px 14px rgba(15,23,42,.10);
   --text-dim:#475569; --th-glass:rgba(235,240,255,.97); --line:rgba(15,23,42,.14);
 }
 :root[data-theme="dark"]{
-  --cglow:rgba(129,140,248,.07); --spot:rgba(129,140,248,.09); --ctl-edge:rgba(255,255,255,.16);
+  --cglow:rgba(90,160,215,.07); --spot:rgba(90,160,215,.09); --ctl-edge:rgba(255,255,255,.16);
 }
 /* light theme: a deeper backdrop so the white glass stands out from it */
 body{
   background-color:#D7E0F6;
   background-image:
-    radial-gradient(46rem 30rem at 12% 6%, rgba(99,102,241,.58), transparent 62%),
-    radial-gradient(40rem 28rem at 90% 10%, rgba(139,92,246,.44), transparent 62%),
+    radial-gradient(46rem 30rem at 12% 6%, rgba(43,108,163,.58), transparent 62%),
+    radial-gradient(40rem 28rem at 90% 10%, rgba(58,141,196,.44), transparent 62%),
     radial-gradient(44rem 30rem at 80% 94%, rgba(56,189,248,.38), transparent 62%),
-    radial-gradient(38rem 26rem at 4% 90%, rgba(79,70,229,.36), transparent 62%),
+    radial-gradient(38rem 26rem at 4% 90%, rgba(31,78,121,.36), transparent 62%),
     linear-gradient(180deg,#E4EAFC,#D1DAF3);
 }
 /* defined edges: a faint indigo hairline around every glass card */
-.panel,header{box-shadow:var(--g-shadow), var(--g-hi), 0 0 0 1px rgba(79,70,229,.12);}
-.panel:hover,header:hover{box-shadow:0 28px 60px -14px rgba(49,46,129,.36), 0 6px 18px rgba(15,23,42,.12), var(--g-hi), 0 0 0 1px rgba(79,70,229,.24);}
+.panel,header{box-shadow:var(--g-shadow), var(--g-hi), 0 0 0 1px rgba(31,78,121,.12);}
+.panel:hover,header:hover{box-shadow:0 28px 60px -14px rgba(20,50,80,.36), 0 6px 18px rgba(15,23,42,.12), var(--g-hi), 0 0 0 1px rgba(31,78,121,.24);}
 :root[data-theme="dark"] .panel,:root[data-theme="dark"] header{box-shadow:var(--g-shadow), var(--g-hi);}
 :root[data-theme="dark"] .panel:hover,:root[data-theme="dark"] header:hover{box-shadow:0 34px 76px -14px rgba(0,0,0,.7), var(--g-hi);}
 /* controls and tiles keep a visible edge on the light theme */
 select,input[type=file],.ai-box textarea,button.ghost,.step-tag,.count,.ai-chip,
 .table-scroll,details.log,.ai-prev{border-color:var(--ctl-edge);}
-.paste-zone{border-color:rgba(99,102,241,.55);}
+.paste-zone{border-color:rgba(43,108,163,.55);}
 .paste-zone.has-image{border-color:var(--teal);}
 .table-scroll{background:rgba(255,255,255,.78);}
 :root[data-theme="dark"] .table-scroll{background:rgba(255,255,255,.04);}
@@ -516,6 +516,17 @@ select,input[type=file],.ai-box textarea,button.ghost,.step-tag,.count,.ai-chip,
 body::after{background:radial-gradient(360px circle at var(--cx,50%) var(--cy,30%), var(--cglow), transparent 65%);}
 .panel::before,header::before{background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%), var(--spot), transparent 55%);}
 button::after{background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.24) 50%,transparent 65%);}
+
+/* ===== company data-entry tool tweaks ===== */
+/* monospace only where the extracted values (and the raw log) are shown */
+td, td.cell, input.cell-edit, details.log pre{ font-family:var(--mono); }
+/* smaller headings, tighter spacing */
+.wrap{ padding:20px 20px 56px; }
+header{ padding:12px 18px; margin-bottom:14px; }
+.panel{ padding:18px 22px; margin-bottom:14px; }
+.brand-text h1{ font-size:18px; margin:0; }
+.step{ font-size:14px; }
+.step-head{ margin-bottom:12px; }
 </style>
 </head>
 <body>
@@ -524,69 +535,66 @@ button::after{background:linear-gradient(115deg,transparent 35%,rgba(255,255,255
 <div class="brand-meta">
 
 <div class="brand-text">
-<h1 class="">CAF Site Data Extractor </h1>
-<p class="">Intelligent OCR &amp; schema parser — extracted fields map directly into verified database columns</p>
+<h1 class="">CAF Site Data Extractor</h1>
 </div>
 </div>
 <div class="header-controls">
-<button class="ghost theme-btn" id="themeBtn" title="Switch theme"><span class="material-symbols-outlined" style="font-size: 16px;">dark_mode</span><span class="">Dark</span></button>
+<button class="ghost theme-btn" id="themeBtn" title="Switch theme"><span class="">Dark</span></button>
 </div>
 </header>
 <div class="panel">
 <div class="step-head">
-<p class="step"><span class="num">1</span>Choose the form</p>
-<span class="step-tag">Schema Configuration</span>
+<p class="step">1. Choose The Form</p>
 </div>
 <div class="row">
 <div class="field">
-<label for="vendorSel" class=""><span class="material-symbols-outlined" style="font-size: 14px;">business</span> Vendor</label>
+<label for="vendorSel" class="">Vendor</label>
 <select id="vendorSel"></select>
 </div>
 <div class="field" id="cafField">
-<label for="cafSel" class=""><span class="material-symbols-outlined" style="font-size: 14px;">tag</span> CAF number</label>
+<label for="cafSel" class="">CAF Number</label>
 <select id="cafSel"></select>
 </div>
 <div class="field" id="partField" style="flex:2; min-width:240px;">
-<label for="partSel" class=""><span class="material-symbols-outlined" style="font-size: 14px;">view_quilt</span> Part of the form (this image)</label>
+<label for="partSel" class="">Block In This Image</label>
 <select id="partSel" style="max-width:100%"></select>
 </div>
 <div class="field" style="flex:0 0 auto; min-width:auto;">
 <label class="">&nbsp;</label>
-<span class="schema-badge" id="schemaBadge"><span class="material-symbols-outlined" style="font-size: 16px;">check_circle</span> Ready</span>
+<span class="schema-badge" id="schemaBadge">Ready</span>
 </div>
 </div>
 </div>
 <div class="panel">
 <div class="step-head">
-<p class="step"><span class="num">2</span>Paste or upload image</p>
+<p class="step">2. Paste Or Upload Image</p>
 
 </div>
 <div class="row">
 <div class="field" style="flex:1; min-width:240px;">
-<label for="fileInput" class=""><span class="material-symbols-outlined" style="font-size: 14px;">attach_file</span> Site file (image / screenshot)</label>
+<label for="fileInput" class="">Image Or Screenshot</label>
 <input accept="image/*" id="fileInput" type="file">
 </div>
-<button id="extractBtn" class=""><span class="material-symbols-outlined" style="font-size: 16px;">bolt</span> Extract Data</button>
+<button id="extractBtn" class="">Extract</button>
 </div>
 <div class="paste-zone" id="pasteZone" tabindex="0">
-<span class="material-symbols-outlined paste-icon">content_paste_go</span>
+
 <div style="font-weight: 500;" class="">Click here, then press <kbd>Ctrl + V</kbd> or <kbd>⌘ + V</kbd> to paste a clipboard screenshot</div>
-<span style="font-size: 12px; color: var(--text-muted);" class="">Supports PNG, JPG, WebP from snippet tools or mobile upload</span>
+<span style="font-size: 12px; color: var(--text-muted);" class="">PNG, JPG or WebP</span>
 </div>
 <div class="status" id="status"></div>
 <details class="log" hidden="" id="logBox">
-<summary class=""><span class="material-symbols-outlined" style="font-size: 15px;">terminal</span> Extraction details &amp; raw tokens</summary>
+<summary class="">Extraction Details</summary>
 <pre id="logText"></pre>
 </details>
 </div>
 <div class="panel">
 <div class="step-head">
-<p class="step"><span class="num">3</span>Review and edit</p>
-<span class="step-tag">Interactive Grid</span>
+<p class="step">3. Review And Edit</p>
 </div>
 <div class="edit-hint">
 <span style="display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text);" class="">
-<span class="material-symbols-outlined" style="font-size: 16px; color: var(--accent);">edit_note</span> Double-click any cell to edit
+Double-click any cell to edit
 </span>
 <span class=""><kbd>Enter</kbd> save</span>
 <span class=""><kbd>Esc</kbd> cancel</span>
@@ -595,36 +603,36 @@ button::after{background:linear-gradient(115deg,transparent 35%,rgba(255,255,255
 </div>
 <div class="table-scroll" id="tableScroll">
 <div class="empty" id="emptyMsg">
-<span class="material-symbols-outlined empty-icon">table_chart_view</span>
-<div style="font-weight: 600; color: var(--text); font-size: 14px; margin-bottom: 4px;" class="">No rows extracted yet</div>
-<div style="font-size: 12.5px; color: var(--text-dim); max-width: 380px;" class="">Select your vendor CAF configuration and extract an image in Step 2 to populate live validated records.</div>
+
+<div style="font-weight: 600; color: var(--text); font-size: 14px; margin-bottom: 4px;" class="">No Rows Extracted Yet</div>
+<div style="font-size: 12.5px; color: var(--text-dim); max-width: 380px;" class="">Pick a vendor and CAF number, then extract an image in step 2.</div>
 </div>
 </div>
 <div class="actions">
-<button class="ghost" id="addRowBtn"><span class="material-symbols-outlined" style="font-size: 15px;">add</span> Add row</button>
-<button class="ghost" id="copyBtn"><span class="material-symbols-outlined" style="font-size: 15px;">content_copy</span> Copy as TSV</button>
+<button class="ghost" id="addRowBtn">Add Row</button>
+<button class="ghost" id="copyBtn"><span class="material-symbols-outlined" style="font-size: 15px;">content_copy</span> Copy As TSV</button>
 <button class="ghost" id="downloadBtn"><span class="material-symbols-outlined" style="font-size: 15px;">download</span> Download .csv</button>
 <button class="ghost" disabled="" id="undoBtn" title="Undo (Cmd/Ctrl + Z)"><span class="material-symbols-outlined" style="font-size: 15px;">undo</span> Undo</button>
-<button class="danger" id="resetBtn"><span class="material-symbols-outlined" style="font-size: 15px;">delete_sweep</span> Reset table</button>
-<span class="count" id="rowCount">0 rows</span>
+<button class="danger" id="resetBtn">Reset Table</button>
+<span class="count" id="rowCount">0 Rows</span>
 </div>
 <div class="ai-box">
 <div class="ai-box-label-row">
 <label for="aiPrompt" class="">
-<span class="material-symbols-outlined" style="font-size: 16px; color: var(--accent);">auto_awesome</span>
-          Ask AI
+
+          Edit The Table With AI
         </label>
 </div>
 <div class="ai-row">
-<textarea id="aiPrompt" placeholder="Ask AI to revise the table (e.g. 'Set COST to 0 for row 2', 'Uppercase all Site Names', 'Clear REMARKS in POWER')" rows="2"></textarea>
-<button id="aiBtn" class=""><span class="material-symbols-outlined" style="font-size: 15px;">send</span> Ask AI</button>
+<textarea id="aiPrompt" placeholder="Describe a change, e.g. 'Set COST to 0 for row 2', 'Uppercase all Site Names', 'Clear REMARKS in POWER'" rows="2"></textarea>
+<button id="aiBtn" class="">Apply</button>
 </div>
 <div class="status" id="aiStatus"></div>
 <div id="aiPreview"></div>
 </div>
 </div>
 <footer>
-<div class="">Headers are strictly mapped per reference enterprise schema — columns are never added, renamed, or reordered. Data remains private and cached locally in your browser session.</div>
+<div class="">Columns always follow the fixed schema and are never added, renamed or reordered. Images are sent to Google Gemini to be read; extracted rows are saved only in this browser.</div>
 <div class="footer-meta">
 <span class="">CAF Site Data Extractor • Created by <strong style="color:var(--text);font-weight:600;">Peter John Severino</strong> © 2026</span>
 </div>
@@ -637,9 +645,9 @@ const themeBtn = document.getElementById("themeBtn");
 function updateThemeBtn(th) {
   if (!themeBtn) return;
   if (th === "dark") {
-    themeBtn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;">wb_sunny</span><span>Light</span>';
+    themeBtn.innerHTML = '<span>Light</span>';
   } else {
-    themeBtn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;">dark_mode</span><span>Dark</span>';
+    themeBtn.innerHTML = '<span>Dark</span>';
   }
 }
 
@@ -689,7 +697,7 @@ function clearStaged(){
   state.stagedFile = null;
   const zone = document.getElementById("pasteZone");
   zone.classList.remove("has-image");
-  zone.innerHTML = `<span class="material-symbols-outlined paste-icon">content_paste_go</span><div style="font-weight: 500;">Click here, then press <kbd>Ctrl + V</kbd> or <kbd>⌘ + V</kbd> to paste a clipboard screenshot</div><span style="font-size: 12px; color: var(--text-muted);">Supports PNG, JPG, WebP from snippet tools or mobile upload</span>`;
+  zone.innerHTML = `<div style="font-weight: 500;">Click here, then press <kbd>Ctrl + V</kbd> or <kbd>⌘ + V</kbd> to paste a clipboard screenshot</div><span style="font-size: 12px; color: var(--text-muted);">PNG, JPG or WebP</span>`;
 }
 
 // Unique keys per column (repeated names get " #2", " #3" so they stay separate)
@@ -742,7 +750,7 @@ function switchSchema(){
   const key = schemaKeyFor(state.vendor, state.caf);
   state.schemaKey = key;
   const cols = SCHEMAS[key];
-  document.getElementById("schemaBadge").innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;">check_circle</span> ' + escapeHtml(`Schema: ${key} — ${cols.length} columns`);
+  document.getElementById("schemaBadge").innerHTML = '' + escapeHtml(`Schema: ${key} — ${cols.length} columns`);
   populatePart();
   loadRows();
 }
@@ -764,7 +772,7 @@ function renderTable(){
   const keys = keysOf(state.schemaKey);
   const scroll = document.getElementById("tableScroll");
   const empty = window.__emptyNode || (window.__emptyNode = document.getElementById("emptyMsg"));
-  document.getElementById("rowCount").textContent = state.rows.length ? `${state.rows.length} row${state.rows.length>1?"s":""}` : "";
+  document.getElementById("rowCount").textContent = state.rows.length ? `${state.rows.length} Row${state.rows.length>1?"s":""}` : "";
   if(!state.rows.length){
     scroll.innerHTML = ""; scroll.appendChild(empty); empty.style.display="flex";
     return;
@@ -1458,12 +1466,13 @@ async function init(){
   loadRows();
 }
 // ---------- Undo (pastes, AI edits, row deletes, resets) ----------
+const tc = t => String(t).replace(/[A-Za-z]+/g, w => /^(CAF|TSV|CSV|AI|EPA)$/.test(w) ? w : w[0].toUpperCase() + w.slice(1).toLowerCase());
 function updateUndoBtn(){
   const b = document.getElementById("undoBtn"); if(!b) return;
   const st = state.undoStack || [];
   b.disabled = !st.length;
   const lbl = st.length ? (st[st.length-1].btn || "Undo " + st[st.length-1].label) : "Undo";
-  b.innerHTML = '<span class="material-symbols-outlined" style="font-size:15px;">undo</span> ' + escapeHtml(lbl);
+  b.innerHTML = '<span class="material-symbols-outlined" style="font-size:15px;">undo</span> ' + escapeHtml(tc(lbl));
 }
 function pushUndo(label, btn){
   state.undoStack = state.undoStack || [];
