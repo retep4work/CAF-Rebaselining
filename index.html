@@ -1212,10 +1212,19 @@ ${partMode ? "Reply with ONLY a JSON array of objects, " : 'Reply with ONLY a JS
     const lab = ci => { const sg = segsAll.find(x=>ci>=x[0] && ci<x[1]); return cols[ci] + (sg ? ` [${sg[2]}]` : ""); };
     pushUndo("last paste");
 
+    // Clean-up the AI sometimes skips: a lone dash is empty; strip currency symbols and thousands separators; drop a stray trailing "."
+    const normVal = v => {
+      if(typeof v !== "string") return v;
+      const t = v.trim();
+      if(/^[-–—]+$/.test(t)) return null;
+      const m = t.replace(/^[₱$€£]\s*/, "");
+      if(/^-?\d{1,3}(,\d{3})+(\.\d+)?\.?$/.test(m) || /^-?\d+(\.\d+)?\.?$/.test(m)) return m.replace(/,/g, "").replace(/\.$/, "");
+      return v;
+    };
     const cleaned = data.map(obj=>{
       const clean = {};
       for(const k of keys) clean[k] = null;
-      pkeys.forEach((k,j)=>{ const v = obj ? obj[askKeys[j]] : undefined; if(v!==undefined && v!=="") clean[k] = v; });
+      pkeys.forEach((k,j)=>{ const v = normVal(obj ? obj[askKeys[j]] : undefined); if(v!==undefined && v!==null && v!=="") clean[k] = v; });
       // Safety net: an application number (APP-123456) must sit in "Application". If it landed in another column of the
       // same block while "Application" holds something else, move it and put the displaced value in AREA (or swap).
       const appCi = cols.findIndex(c => /^application$/i.test(c));
