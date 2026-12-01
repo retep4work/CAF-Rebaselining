@@ -1094,6 +1094,26 @@ ${partMode ? "Reply with ONLY a JSON array of objects, " : 'Reply with ONLY a JS
     let data = raw, blocksSeen = null;
     if(raw && !Array.isArray(raw) && Array.isArray(raw.rows)){ data = raw.rows; blocksSeen = Array.isArray(raw.blocks_seen) ? raw.blocks_seen : []; if(Array.isArray(raw.headers) && raw.headers.length>=3) state.lastHeaders = raw.headers.map(h=>String(h==null?"":h)); }
     if(!Array.isArray(data) || !data.length) throw {code:"empty_completion"};
+    // One site = one row: if the AI split a tall row into a second row that has no site info and no overlapping values, merge it back
+    let splitMerged = 0;
+    if(!partMode && segList.length){
+      const siteSet = new Set(askKeys.slice(0, segList[0][1]));
+      const has = v => v!==null && v!==undefined && String(v).trim()!=="";
+      const tkOf = k => askKeys.includes(k) ? k : (aliasMap[k.replace(/ \[[^\]]*\]$/, "").replace(/\s+/g, "").toUpperCase()] || k);
+      const merged = [];
+      for(const o of data){
+        const prev = merged.length ? merged[merged.length-1] : null;
+        const ent = o ? Object.entries(o).filter(([k,v])=>has(v)).map(([k,v])=>[tkOf(k),v]) : [];
+        if(prev && ent.length && !ent.some(([k])=>siteSet.has(k))){
+          const pe = new Set(Object.entries(prev).filter(([k,v])=>has(v)).map(([k])=>tkOf(k)));
+          if([...pe].some(k=>siteSet.has(k)) && !ent.some(([k])=>pe.has(k))){
+            ent.forEach(([k,v])=>{ prev[k]=v; }); splitMerged++; continue;
+          }
+        }
+        merged.push(o ? Object.assign({}, o) : o);
+      }
+      data = merged;
+    }
     // Far fewer rows than the grid shows: the AI skipped some. Ask once more, and keep whichever answer has more rows.
     if(bandsTotal && data.length < bandsTotal - 4){
       label = "Some rows were missed, reading again";
@@ -1109,7 +1129,7 @@ ${partMode ? "Reply with ONLY a JSON array of objects, " : 'Reply with ONLY a JS
     const re = realign(data, await bandsP);
     if(re.used) data = re.data;
     // No block title bar in the image (e.g. page 2 of a long table): continue the block from the previous paste
-    let contNote = "";
+    let contNote = splitMerged ? ` Merged ${splitMerged} split line${splitMerged>1?"s":""} back into the row above.` : "";
     if(!partMode && blocksSeen && blocksSeen.length===0){
       const nameOfKey = k => k.replace(/ \[[^\]]*\]$/, "");
       const baseName = n => n.replace(/ #\d+$/, "");
