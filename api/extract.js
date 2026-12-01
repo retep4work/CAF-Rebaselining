@@ -7,6 +7,8 @@
 //                            use models that do NOT redirect to each other, since redirected names share one free quota)
 //         STRICT_MODEL=1    (optional: use only the FIRST model of the list, never fall back)
 //
+//         GEMINI_THINKING   (optional) low | medium | high: lets the model think first (better on tricky layouts, slower)
+//
 // Order tried: preferred model on key 1, preferred model on key 2, then (unless STRICT_MODEL=1) the other models.
 export const config = { maxDuration: 60 };
 
@@ -48,11 +50,21 @@ export default async function handler(req, res) {
 
   // Speed: turn model "thinking" down/off. Different Gemini generations name this differently,
   // so try the variants in order and remember the one each model accepts.
-  const VARIANTS = [
+  // GEMINI_THINKING (optional Vercel setting): low | medium | high. Lets the model reason before answering,
+  // which helps with tall / stacked / irregular table layouts. Slower, so the time limits are raised when it is set.
+  const THINK = (process.env.GEMINI_THINKING || "").trim().toLowerCase();
+  const BUDGET = { low: 1024, medium: 4096, high: 8192 };
+  const VARIANTS = BUDGET[THINK] ? [
+    { thinkingConfig: { thinkingLevel: THINK } },
+    { thinkingConfig: { thinkingBudget: BUDGET[THINK] } },
+    {},
+  ] : [
     { thinkingConfig: { thinkingBudget: 0 } },
     { thinkingConfig: { thinkingLevel: "low" } },
     {},
   ];
+  const REQ_MS = BUDGET[THINK] ? 42000 : 22000;   // per Gemini request
+  const TOTAL_MS = BUDGET[THINK] ? 48000 : 32000; // stop starting new attempts after this (function limit is 60s)
   const makeBody = v => JSON.stringify({
     contents: [{ role: "user", parts: [
       ...(image ? [{ inline_data: { mime_type: mediaType || "image/jpeg", data: image } }] : []),
@@ -71,9 +83,9 @@ export default async function handler(req, res) {
     const tag = `${model} (key ${ki + 1})`;
     let v = goodVariant[model] ?? 0;
     for (let attempt = 1; attempt <= 2; attempt++) {
-      if (Date.now() - started > 32000) break; // leave room to answer before the function limit
+      if (Date.now() - started > TOTAL_MS) break; // leave room to answer before the function limit
       // Give up on one slow Gemini request after 22s so we can answer cleanly (and the page can retry) instead of a 504
-      const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 22000);
+      const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), REQ_MS);
       try {
         const r = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
