@@ -1106,8 +1106,8 @@ ${partMode ? "Reply with ONLY a JSON array of objects, " : 'Reply with ONLY a JS
         const ent = o ? Object.entries(o).filter(([k,v])=>has(v)).map(([k,v])=>[tkOf(k),v]) : [];
         if(prev && ent.length && !ent.some(([k])=>siteSet.has(k))){
           const pe = new Set(Object.entries(prev).filter(([k,v])=>has(v)).map(([k])=>tkOf(k)));
-          if([...pe].some(k=>siteSet.has(k)) && !ent.some(([k])=>pe.has(k))){
-            ent.forEach(([k,v])=>{ prev[k]=v; }); splitMerged++; continue;
+          if([...pe].some(k=>siteSet.has(k))){
+            ent.forEach(([k,v])=>{ if(!pe.has(k)) prev[k]=v; }); splitMerged++; continue;
           }
         }
         merged.push(o ? Object.assign({}, o) : o);
