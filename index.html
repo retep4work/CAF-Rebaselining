@@ -1094,25 +1094,49 @@ ${partMode ? "Reply with ONLY a JSON array of objects, " : 'Reply with ONLY a JS
     let data = raw, blocksSeen = null;
     if(raw && !Array.isArray(raw) && Array.isArray(raw.rows)){ data = raw.rows; blocksSeen = Array.isArray(raw.blocks_seen) ? raw.blocks_seen : []; if(Array.isArray(raw.headers) && raw.headers.length>=3) state.lastHeaders = raw.headers.map(h=>String(h==null?"":h)); }
     if(!Array.isArray(data) || !data.length) throw {code:"empty_completion"};
-    // One site = one row: if the AI split a tall row into a second row that has no site info and no overlapping values, merge it back
+    // One site = one row. The AI sometimes reads one tall row (values at different heights) as two lines.
     let splitMerged = 0;
-    if(!partMode && segList.length){
-      const siteSet = new Set(askKeys.slice(0, segList[0][1]));
+    {
       const has = v => v!==null && v!==undefined && String(v).trim()!=="";
       const tkOf = k => askKeys.includes(k) ? k : (aliasMap[k.replace(/ \[[^\]]*\]$/, "").replace(/\s+/g, "").toUpperCase()] || k);
-      const merged = [];
-      for(const o of data){
-        const prev = merged.length ? merged[merged.length-1] : null;
-        const ent = o ? Object.entries(o).filter(([k,v])=>has(v)).map(([k,v])=>[tkOf(k),v]) : [];
-        if(prev && ent.length && !ent.some(([k])=>siteSet.has(k))){
-          const pe = new Set(Object.entries(prev).filter(([k,v])=>has(v)).map(([k])=>tkOf(k)));
-          if([...pe].some(k=>siteSet.has(k))){
-            ent.forEach(([k,v])=>{ if(!pe.has(k)) prev[k]=v; }); splitMerged++; continue;
+      const entsOf = o => o ? Object.entries(o).filter(([k,v])=>has(v)).map(([k,v])=>[tkOf(k),v]) : [];
+      const disjoint = (a, b) => { const s = new Set(a.map(e=>e[0])); return !b.some(e=>s.has(e[0])); };
+      const mergeInto = (a, b) => { entsOf(b).forEach(([k,v])=>{ a[k]=v; }); };
+      data = data.map(o => o ? Object.assign({}, o) : o);
+      if(!partMode && segList.length){
+        // Whole form: a line with NO site info whose values fill different columns than the row above is that row's second line
+        const siteSet = new Set(askKeys.slice(0, segList[0][1]));
+        const merged = [];
+        for(const o of data){
+          const prev = merged.length ? merged[merged.length-1] : null;
+          const ent = entsOf(o);
+          if(prev && ent.length && !ent.some(([k])=>siteSet.has(k))){
+            const pe = entsOf(prev);
+            if(pe.some(([k])=>siteSet.has(k)) && disjoint(pe, ent)){ mergeInto(prev, o); splitMerged++; continue; }
           }
+          merged.push(o);
         }
-        merged.push(o ? Object.assign({}, o) : o);
+        data = merged;
+      } else if(partMode){
+        // One block (EPA, GROUND SPACE...): the table already has the site rows from the SITE DETAILS paste, so the number of
+        // rows still waiting for this block is known. Only if the AI returned MORE lines than that, merge the neighbouring
+        // lines that fill different columns (best candidates first) until the count fits. Otherwise leave everything alone.
+        let lf = -1; state.rows.forEach((r,p)=>{ if(pkeys.some(k => has(r.data[k]))) lf = p; });
+        const waiting = state.rows.length - (lf + 1);
+        const filled = () => data.reduce((n,o)=> n + (entsOf(o).length ? 1 : 0), 0);
+        let guard = 0;
+        while(waiting > 0 && filled() > waiting && guard++ < 50){
+          let best = -1, bestScore = 0;
+          for(let i=1;i<data.length;i++){
+            const a = entsOf(data[i-1]), b = entsOf(data[i]);
+            if(!a.length || !b.length || !disjoint(a, b)) continue;
+            const score = Math.min(a.length, b.length);
+            if(score > bestScore){ bestScore = score; best = i; }
+          }
+          if(best < 0) break;
+          mergeInto(data[best-1], data[best]); data.splice(best, 1); splitMerged++;
+        }
       }
-      data = merged;
     }
     // Far fewer rows than the grid shows: the AI skipped some. Ask once more, and keep whichever answer has more rows.
     if(bandsTotal && data.length < bandsTotal - 4){
