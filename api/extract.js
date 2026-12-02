@@ -12,6 +12,7 @@
 // Order tried: preferred model on key 1, preferred model on key 2, then (unless STRICT_MODEL=1) the other models.
 export const config = { maxDuration: 60 };
 
+const exhausted = {}; // "model|key#" -> time until which its DAILY free quota is used up (kept while the function is warm)
 const goodVariant = {}; // per-model "thinking" setting that worked (kept while the function is warm)
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -63,8 +64,9 @@ export default async function handler(req, res) {
     { thinkingConfig: { thinkingLevel: "low" } },
     {},
   ];
-  const REQ_MS = BUDGET[THINK] ? 42000 : 22000;   // per Gemini request
-  const TOTAL_MS = BUDGET[THINK] ? 48000 : 32000; // stop starting new attempts after this (function limit is 60s)
+  const REQ_MS = BUDGET[THINK] ? 48000 : 38000;   // most we wait for one Gemini request
+  const TOTAL_MS = BUDGET[THINK] ? 48000 : 40000; // stop starting new attempts after this
+  const HARD_MS = 55000;                          // never run past this (Vercel's limit here is 60s), so we always answer cleanly
   const makeBody = v => JSON.stringify({
     contents: [{ role: "user", parts: [
       ...(image ? [{ inline_data: { mime_type: mediaType || "image/jpeg", data: image } }] : []),
@@ -81,11 +83,15 @@ export default async function handler(req, res) {
   for (const { model, key, ki } of combos) {
     if (busy.has(model)) continue;
     const tag = `${model} (key ${ki + 1})`;
+    const ex = exhausted[`${model}|${ki}`];
+    if (ex && ex > Date.now()) { tried.push(`${tag}: skipped (daily free quota already used, about ${Math.ceil((ex - Date.now()) / 3600000)}h left)`); continue; }
     let v = goodVariant[model] ?? 0;
     for (let attempt = 1; attempt <= 2; attempt++) {
       if (Date.now() - started > TOTAL_MS) break; // leave room to answer before the function limit
       // Give up on one slow Gemini request after 22s so we can answer cleanly (and the page can retry) instead of a 504
-      const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), REQ_MS);
+      const left = HARD_MS - (Date.now() - started);
+      if (left < 6000) break; // not enough time for another try
+      const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), Math.min(REQ_MS, left));
       try {
         const r = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
@@ -112,6 +118,9 @@ export default async function handler(req, res) {
         if (r.status === 400 && /think/i.test(msg) && v < VARIANTS.length - 1) { v++; attempt--; continue; }
         tried.push(`${tag}: HTTP ${r.status} ${msg.replace(/\s+/g, " ").slice(0, 600)}`); // keep Google's full explanation (metric, limit, retry time)
 
+        // Daily free quota used up: remember it so the next requests go straight to the other key / model
+        if (r.status === 429 && /per ?day|retry in \d+h/i.test(msg)) exhausted[`${model}|${ki}`] = Date.now() + 3 * 3600 * 1000;
+
         // A key that is rejected (bad / revoked / restricted) won't recover: move on to the next combination
         if ((r.status === 401 || r.status === 403) && keys.length > 1) break;
 
@@ -129,7 +138,7 @@ export default async function handler(req, res) {
       } catch (e) {
         clearTimeout(timer);
         busy.add(model); // timed out
-        tried.push(`${tag}: ${String(e).slice(0, 100)}`);
+        tried.push(`${tag}: timed out waiting for Gemini (${String(e).slice(0, 40)})`);
         break;
       }
     }
